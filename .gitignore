@@ -1,0 +1,12 @@
+preview-build
+preview-bin
+build
+.cache.json
+
+# Generated LVGL Pro files
+*_gen.c
+*_gen.h
+*_data.c
+file_list_gen.cmake
+/CMakeLists.txt
+
