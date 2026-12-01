@@ -4,7 +4,7 @@
     {
       "label": "Configure",
       "type": "shell",
-      "command": "cmake",
+      "command": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
       "args": ["-S", "sim", "-B", "build", "-DCMAKE_BUILD_TYPE=Debug"],
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
@@ -12,7 +12,7 @@
     {
       "label": "CMake build",
       "type": "shell",
-      "command": "cmake",
+      "command": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
       "args": ["--build", "build", "-j"],
       "options": { "cwd": "${workspaceFolder}" },
       "dependsOn": "Configure",
