@@ -1,0 +1,39 @@
+<screen>
+	<consts>
+		<int name="card_width" value="360" />
+		<int name="card_pad" value="{space_xl}" />
+		<int name="card_gap" value="{space_lg}" />
+	</consts>
+
+	<view extends="lv_obj">
+		<style name="style_screen_light" />
+		<style name="style_screen_dark" enabled="{subject_theme_dark == 1}" />
+
+		<panel
+			align="center"
+			width="{card_width}"
+			pad="{card_pad}"
+			gap="{card_gap}"
+			style_flex_cross_place="center"
+		>
+			<h4 text="Welcome" />
+
+			<!-- 讀取全域 subject_user_name 並用 . 做字串串接 -->
+			<lv_label
+				text="{'Hello, ' . subject_user_name . '!'}"
+				style_text_font="font_h2"
+				style_text_color="{color_accent}"
+			/>
+
+			<!-- 返回登入畫面 -->
+			<button text="Back to Login" icon="icon_arrow_left">
+				<screen_create_event
+					screen="screen_login"
+					trigger="clicked"
+					anim_type="fade_in"
+					duration="300"
+				/>
+			</button>
+		</panel>
+	</view>
+</screen>

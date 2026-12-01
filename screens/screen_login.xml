@@ -1,0 +1,76 @@
+<screen permanent="true">
+	<consts>
+		<int name="card_width" value="360" />
+		<int name="card_pad" value="{space_xl}" />
+		<int name="card_gap" value="{space_lg}" />
+	</consts>
+
+	<view extends="lv_obj">
+		<style name="style_screen_light" />
+		<style name="style_screen_dark" enabled="{subject_theme_dark == 1}" />
+
+		<panel
+			align="center"
+			width="{card_width}"
+			pad="{card_pad}"
+			gap="{card_gap}"
+			style_flex_cross_place="center"
+		>
+			<h4 text="Login" />
+
+			<!-- 輸入框：取得焦點時打開鍵盤，失去焦點時關閉鍵盤 -->
+			<text_input
+				name="input_user_name"
+				placeholder="Enter user name"
+				width="100%"
+			>
+				<set_subject_event
+					subject="subject_show_keyboard"
+					trigger="focused"
+					value="1"
+				/>
+				<set_subject_event
+					subject="subject_show_keyboard"
+					trigger="defocused"
+					value="0"
+				/>
+			</text_input>
+
+			<!-- 登入按鈕：呼叫 C callback 讀取輸入框文字 -> 收起鍵盤 -> 切換到歡迎畫面 -->
+			<button text="Login" width="100%">
+				<event_cb callback="on_login" trigger="clicked" />
+				<set_subject_event
+					subject="subject_show_keyboard"
+					trigger="clicked"
+					value="0"
+				/>
+				<screen_create_event
+					screen="screen_welcome"
+					trigger="clicked"
+					anim_type="fade_in"
+					duration="300"
+				/>
+			</button>
+		</panel>
+
+		<!-- 螢幕鍵盤：透過 textarea 綁定到 input_user_name，並由 subject_show_keyboard 控制顯示 -->
+		<keyboard
+			name="keyboard"
+			textarea="input_user_name"
+			floating="true"
+			align="bottom_mid"
+			hidden="{!subject_show_keyboard}"
+		>
+			<set_subject_event
+				trigger="cancel"
+				value="0"
+				subject="subject_show_keyboard"
+			/>
+			<set_subject_event
+				trigger="ready"
+				value="0"
+				subject="subject_show_keyboard"
+			/>
+		</keyboard>
+	</view>
+</screen>

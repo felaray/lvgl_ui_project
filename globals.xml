@@ -179,6 +179,11 @@
 			value="0"
 			help="Wether to show a keyboard "
 		/>
+		<string
+			name="subject_user_name"
+			value="Guest"
+			help="Logged-in user name shared between login and welcome screens"
+		/>
 	</subjects>
 
 	<images>

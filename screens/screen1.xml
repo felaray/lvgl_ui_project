@@ -4,21 +4,7 @@
 		<int name="subject_count" value="0" />
 	</subjects>
 
-	<!-- 2. Responsive Constants -->
-	<consts if_target="small">
-		<int name="screen_pad" value="8" />
-		<int name="card_max_width" value="440" />
-		<int name="card_pad" value="12" />
-		<int name="card_gap" value="8" />
-	</consts>
-
-	<!-- <consts if_target="medium">
-        <int name="screen_pad" value="12"/>
-        <int name="card_max_width" value="440"/>
-        <int name="card_pad" value="16"/>
-        <int name="card_gap" value="12"/>
-    </consts> -->
-
+	<!-- 2. Layout Constants -->
 	<consts>
 		<int name="screen_pad" value="24" />
 		<int name="card_max_width" value="440" />
