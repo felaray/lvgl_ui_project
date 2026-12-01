@@ -1,0 +1,85 @@
+<screen>
+	<!-- 1. Data -->
+	<subjects>
+		<int name="subject_count" value="0" />
+	</subjects>
+
+	<!-- 2. Responsive Constants -->
+	<consts if_target="small">
+		<int name="screen_pad" value="8" />
+		<int name="card_max_width" value="440" />
+		<int name="card_pad" value="12" />
+		<int name="card_gap" value="8" />
+	</consts>
+
+	<!-- <consts if_target="medium">
+        <int name="screen_pad" value="12"/>
+        <int name="card_max_width" value="440"/>
+        <int name="card_pad" value="16"/>
+        <int name="card_gap" value="12"/>
+    </consts> -->
+
+	<consts>
+		<int name="screen_pad" value="24" />
+		<int name="card_max_width" value="440" />
+		<int name="card_pad" value="24" />
+		<int name="card_gap" value="16" />
+	</consts>
+
+	<!-- 3. Screen -->
+	<view extends="lv_obj">
+		<style name="style_screen_light" />
+		<style name="style_screen_dark" enabled="{subject_theme_dark == 1}" />
+
+		<!-- Root Layout -->
+		<panel
+			width="100%"
+			pad="{screen_pad}"
+			align="center"
+			gap="0"
+			style_max_width="480"
+			style_flex_cross_place="center"
+		>
+			<!-- Main Card -->
+			<panel
+				width="100%"
+				pad="{card_pad}"
+				gap="{card_gap}"
+				style_max_width="{card_max_width}"
+				style_flex_cross_place="center"
+			>
+				<h4 text="Counter" />
+
+				<lv_label
+					text="{subject_count}"
+					style_text_font="font_h1"
+					style_text_color="#color_accent"
+				/>
+
+				<!-- Actions -->
+				<row width="100%" gap="{space_md}" horizontal_align="center">
+					<button text="Add" icon="icon_plus" style_flex_grow="1">
+						<set_subject_event
+							subject="subject_count"
+							trigger="clicked"
+							value="{subject_count + 1}"
+						/>
+					</button>
+
+					<button
+						text="Reset"
+						icon="icon_refresh"
+						bg_color="#color_danger"
+						style_flex_grow="1"
+					>
+						<set_subject_event
+							subject="subject_count"
+							trigger="clicked"
+							value="0"
+						/>
+					</button>
+				</row>
+			</panel>
+		</panel>
+	</view>
+</screen>
